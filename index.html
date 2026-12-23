@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Break the Ice</title>
+<meta name="description" content="Six characters are frozen solid. You have five lines each to melt them. An AI judges how warm your words are and says why.">
+<meta property="og:title" content="Break the Ice">
+<meta property="og:description" content="Six characters are frozen solid. Melt them with words.">
+<meta name="theme-color" content="#0d3a78">
+<link rel="icon" href="img/ugg-face.webp">
+<link rel="preload" href="fonts/climate-crisis.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/@pollinations/ui@0.1.0-alpha.77/dist/connect.js"></script>
+<script type="module" src="game.js"></script>
+</head>
+<body data-view="start">
+<canvas id="ice" aria-hidden="true"></canvas>
+
+<header>
+  <button id="home" type="button">Break the Ice</button>
+  <button id="sound" type="button" aria-pressed="true" aria-label="Sound" title="Sound"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.500V5.500L7.5 9.500z" fill="currentColor"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18.3 6.500a8 8 0 0 1 0 11"/><path class="off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
+  <polli-connect models="openai/gpt-6-luna" budget="1" label="Sign in to play"></polli-connect>
+</header>
+
+<main>
+  <section id="start">
+    <h1>Break<br>the Ice</h1>
+    <p>Six characters are frozen solid. You get five lines to melt each one, and an AI judges how warm your words are.</p>
+    <h2>Who do you want to thaw?</h2>
+    <div id="people"></div>
+    <p class="small">Sign in with Pollinations to play. A whole round costs less than a cent from your own balance, and quest credit works. <a href="https://pollinations.ai/?ref=badge">Made with pollinations.ai</a></p>
+  </section>
+
+  <section id="round">
+    <p id="temp"><span id="degrees">-30°</span></p>
+    <div id="dock">
+      <h2 id="name"></h2>
+      <p id="job"></p>
+      <p id="bio"></p>
+      <div id="answer" aria-live="polite">
+        <blockquote id="reply"></blockquote>
+        <p id="why"></p>
+        <dl id="marks">
+          <div><dt>Kind</dt><dd id="kind"></dd></div>
+          <div><dt>Personal</dt><dd id="personal"></dd></div>
+          <div><dt>Fresh</dt><dd id="fresh"></dd></div>
+        </dl>
+      </div>
+      <p id="problem" role="alert"></p>
+      <form id="say">
+        <label for="line">Say something warm</label>
+        <textarea id="line" maxlength="160" rows="2" required enterkeyhint="send"></textarea>
+        <button id="send">Say it</button>
+        <p id="left"></p>
+      </form>
+      <div id="end">
+        <button id="next" type="button">Thaw someone else</button>
+        <button id="again" type="button">Try again</button>
+        <button id="share" type="button">Copy my result</button>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>
