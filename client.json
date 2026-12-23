@@ -1,0 +1,9 @@
+{
+  "client_id": "https://cryogenainteractive-dotcom.github.io/break-the-ice/client.json",
+  "client_name": "Break the Ice",
+  "client_uri": "https://cryogenainteractive-dotcom.github.io/break-the-ice/",
+  "redirect_uris": ["https://cryogenainteractive-dotcom.github.io/break-the-ice/"],
+  "grant_types": ["authorization_code"],
+  "response_types": ["code"],
+  "token_endpoint_auth_method": "none"
+}

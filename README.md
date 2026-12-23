@@ -12,4 +12,6 @@ Six characters are frozen solid. You get five lines to melt each one. An AI judg
 
 No build step and no server. Serve the folder with any static host, for example `npx serve`.
 
+`client.json` tells the Pollinations sign-in page the name of the game. If you host a copy, change the addresses in it and in the `app-key` attribute in `index.html`.
+
 Fonts: Climate Crisis and Familjen Grotesk, SIL Open Font License.
