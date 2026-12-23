@@ -20,6 +20,7 @@ header{position:relative;z-index:2;display:flex;align-items:center;gap:8px;paddi
 #sound{flex:none;display:grid;place-items:center;width:44px;padding:0}
 [aria-pressed=true] .off,[aria-pressed=false] .on{display:none}
 polli-connect{flex:none}
+polli-connect>div>button:only-child{background:var(--snow)!important;color:var(--ink)!important;border-radius:99px!important;min-height:44px}
 main{position:relative;z-index:1}
 
 #start{padding:3vh var(--gap) 32px;color:var(--snow);max-width:640px}
@@ -77,3 +78,4 @@ textarea{width:100%;resize:none;border:2px solid var(--ink);border-radius:16px;b
   #name{font-size:34px}#job{font-size:17px}#bio{font-size:18px}blockquote{font-size:26px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(min-width:900px) and (max-width:1240px){#people{grid-template-columns:repeat(3,1fr);gap:10px}#people img{aspect-ratio:1.6;object-position:50% 25%}}
