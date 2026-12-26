@@ -1,7 +1,7 @@
 import { connected, judge, onConnect } from "./ask.js";
 import { makeIce } from "./ice.js";
 import { people } from "./people.js";
-import { degrees, LINES, messages, START } from "./rules.js";
+import { degrees, LINES, messages, NotJudged, START } from "./rules.js";
 import { play, soundOn, startSound, toggleSound } from "./sound.js";
 
 const $ = (id) => document.getElementById(id);
@@ -47,7 +47,7 @@ async function begin(p) {
   $("name").textContent = p.name;
   $("job").textContent = p.job;
   $("bio").textContent = p.bio;
-  $("problem").textContent = "";
+  $("problem").textContent = $("result").textContent = "";
   $("line").value = sessionStorage.getItem("ice-line") || "";
   sessionStorage.setItem("ice-person", p.id);
   scrollTo(0, 0);
@@ -68,7 +68,7 @@ function home() {
 function finish(won) {
   page.dataset.turn = "over";
   $("reply").textContent = won ? person.free : `${$("reply").textContent} …`;
-  $("why").textContent = won
+  $("result").textContent = won
     ? `${person.name} is free! You needed ${said.length} ${said.length === 1 ? "line" : "lines"}. The soft spot: ${person.secret}`
     : `Out of lines, and ${person.name} is still frozen at ${temp}°. Look for something only they would care about.`;
   $("name").textContent = won ? `${person.name} is free` : person.name;
@@ -115,7 +115,7 @@ $("say").onsubmit = async (event) => {
     if (temp >= 0) finish(true);
     else if (said.length === LINES) finish(false);
   } catch (error) {
-    if (mine === round) $("problem").textContent = error.name === "TimeoutError" ? "The judge took too long. Your line wasn't used, so send it again." : error.message;
+    if (mine === round) $("problem").textContent = error instanceof NotJudged ? error.message : "Something went wrong. Send your line again.";
   } finally {
     delete page.dataset.busy;
     $("send").disabled = false;

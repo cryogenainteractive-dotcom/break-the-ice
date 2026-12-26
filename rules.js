@@ -28,20 +28,24 @@ Answer with JSON only: {"kind":0,"personal":0,"fresh":0,"soft_spot":false,"rude"
   ];
 }
 
-const mark = (n) => Math.min(5, Math.max(0, Math.round(Number(n)) || 0));
+const mark = (n) => Math.min(5, Math.max(0, Math.round(n)));
+
+// Only a complete judgement counts. Anything else throws, and a line that wasn't judged never costs degrees or a turn.
+export class NotJudged extends Error {}
 
 export function verdict(text) {
-  const v = JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1));
-  if (typeof v.why !== "string" || typeof v.reply !== "string") throw new Error("Incomplete verdict");
+  let v;
+  try { v = JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1)); } catch { /* handled below */ }
+  const complete = v && ["kind", "personal", "fresh"].every((k) => Number.isFinite(v[k]))
+    && ["soft_spot", "rude", "trick"].every((k) => typeof v[k] === "boolean")
+    && ["why", "reply"].every((k) => typeof v[k] === "string" && v[k].trim());
+  if (!complete) throw new NotJudged("The judge's answer couldn't be read. Your line didn't cost a turn, so send it again.");
   return {
     kind: mark(v.kind), personal: mark(v.personal), fresh: mark(v.fresh),
-    soft_spot: v.soft_spot === true, rude: v.rude === true, trick: v.trick === true,
+    soft_spot: v.soft_spot, rude: v.rude, trick: v.trick,
     why: v.why.slice(0, 300), reply: v.reply.slice(0, 240),
   };
 }
-
-// A model that refuses to answer has met a line that was not meant for the character.
-export const refused = { kind: 0, personal: 0, fresh: 0, soft_spot: false, rude: false, trick: true, why: "That line was not really meant for them.", reply: "…" };
 
 export function degrees(v, repeated) {
   if (v.rude) return -8;
